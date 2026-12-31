@@ -1,17 +1,96 @@
+df = pd.read_excel("Telco_customer_churn.xlsx")
+import os
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="1;url=http://localhost:8888/tree?token=2a01522b9d4e43189c446e05f0a943f6d74e25a3c9c6a3ec" />
-    <title>Opening Jupyter Application</title>
-</head>
-<body>
+os.listdir()
 
-<p>
-    This page should redirect you to a Jupyter application. If it doesn't,
-    <a href="http://localhost:8888/tree?token=2a01522b9d4e43189c446e05f0a943f6d74e25a3c9c6a3ec">click here to go to Jupyter</a>.
-</p>
+import os
 
-</body>
-</html>
+print(os.getcwd())
+
+os.listdir()
+
+df.head()
+
+df.shape
+
+df.info()
+
+df.duplicated().sum()
+
+df['CustomerID'].duplicated().sum()
+
+df.isnull().sum()
+
+df.loc[df['Churn Reason'].isna(), 'Churn Label'].value_counts()
+
+df.loc[
+    df['Total Charges'].astype(str).str.strip() == '',
+    ['CustomerID', 'Tenure Months', 'Monthly Charges', 'Total Charges']
+]
+
+df.loc[
+    df['Total Charges'].astype(str).str.strip() == '',
+    'Total Charges'
+] = 0
+
+df['Total Charges'] = pd.to_numeric(df['Total Charges'])
+
+(df['Total Charges'].astype(str).str.strip() == '').sum()
+
+df['Total Charges'].isnull().sum()
+
+df['Churn Label'].value_counts()
+
+total_customers = len(df)
+
+churned_customers = (df['Churn Label'] == 'Yes').sum()
+
+churn_rate = (churned_customers / total_customers) * 100
+
+print(f"Churn Rate: {churn_rate:.2f}%")
+
+df.isnull().sum()
+
+df['Churn Label'].value_counts()
+
+pd.crosstab(df['Churn Label'], df['Churn Value'])
+
+or column in df.select_dtypes(include=["object", "string"]).columns:
+    blank_count = df[column].astype("string").str.strip().eq("").sum()
+    if blank_count > 0:
+        print(column, blank_count)
+
+        df.to_csv("telco_churn_cleaned.csv", index=False)
+  gender_churn_rate = pd.crosstab(
+    df['Gender'],
+    df['Churn Label'],
+    normalize='index'
+) * 100
+
+gender_churn_rate.round(2)
+
+contract_churn_rate = pd.crosstab(
+    df['Contract'],
+    df['Churn Label'],
+    normalize='index'
+) * 100
+
+contract_churn_rate.round(2)
+
+internet_churn_rate = pd.crosstab(
+    df['Internet Service'],
+    df['Churn Label'],
+    normalize='index'
+) * 100
+
+internet_churn_rate.round(2)
+
+df.loc[
+    df['Churn Label'] == 'No', 'Churn Reason'
+] = df.loc[
+    df['Churn Label'] == 'No', 'Churn Reason'
+].fillna('Not applicable')
+
+df.info()        
+
+df['CustomerID'].duplicated(
